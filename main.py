@@ -20,6 +20,9 @@ def main() -> None:
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as f:
         f.write(ROAST + "\n")
+    with open(path, encoding="utf-8") as f:
+        if f.read() != ROAST + "\n":
+            raise SystemExit("entry.txt does not match the roast")
 
 
 if __name__ == "__main__":
